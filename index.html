@@ -112,7 +112,7 @@
       background: var(--card);
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       text-align: center;
     }
@@ -435,7 +435,7 @@
       <div class="brand-row">
         <div>
           <h1>Next Creative Generation</h1>
-          <p class="sub">SplitSheet, Creative Marketplace (10% Platform Fee) &amp; NCG Account Wallet</p>
+          <p class="sub">SplitSheet, Creative Marketplace (10% Platform Fee) &amp; NCG Wallet</p>
         </div>
         <div class="header-actions">
           <button class="btn btn-primary" id="installAppBtn" style="display:none;" onclick="installPwa()">Install App</button>
@@ -448,7 +448,7 @@
     <div class="tabs">
       <button class="tab-btn active" id="tabMarketBtn" onclick="switchTab('market')">Creative Market</button>
       <button class="tab-btn" id="tabSplitBtn" onclick="switchTab('split')">SplitSheet</button>
-      <button class="tab-btn" id="tabAccountBtn" onclick="switchTab('account')">Account &amp; Deposit</button>
+      <button class="tab-btn" id="tabAccountBtn" onclick="switchTab('account')">Account &amp; Wallet</button>
     </div>
 
     <!-- CREATIVE MARKET TAB -->
@@ -461,11 +461,11 @@
             <div class="stat-num">10%</div>
           </div>
           <div class="stat-box">
-            <div class="song-meta">Your NCG Wallet</div>
+            <div class="song-meta">Your NCG Balance</div>
             <div class="stat-num" id="marketWalletStat">UGX 0</div>
           </div>
           <div class="stat-box">
-            <div class="song-meta">Logged Orders</div>
+            <div class="song-meta">On-Site Orders</div>
             <div class="stat-num" id="statOrderCount">0</div>
           </div>
         </div>
@@ -509,7 +509,7 @@
 
       <div class="card">
         <h2>Sell a Song, Art Piece, or Content</h2>
-        <p class="sub">List your creative work below. Every sale transparently deducts a <strong>10% NCG platform fee</strong> and allocates <strong>90%</strong> to the seller.</p>
+        <p class="sub">Publish your work below. When purchased on-site, <strong>10%</strong> goes to Next Creative Generation and <strong>90%</strong> goes to the seller (which can be withdrawn anytime in <strong>Account &amp; Wallet</strong>).</p>
         <form id="addListingForm" onsubmit="addListing(event)" style="margin-top: 12px;">
           <div class="grid-2">
             <div>
@@ -627,11 +627,11 @@
       </div>
     </section>
 
-    <!-- ACCOUNT & NCG DEPOSIT TAB -->
+    <!-- ACCOUNT & WALLET (DEPOSIT + WITHDRAW) TAB -->
     <section class="panel" id="accountPanel">
       <div class="card" id="authCard">
         <h2>User Account (Sign Up / Login)</h2>
-        <p class="sub">Create an NCG account or log in to manage your seller profile, deposits, and purchases.</p>
+        <p class="sub">Create an NCG account or log in to manage deposits, on-site purchases, seller earnings, and withdrawals.</p>
 
         <div id="loggedOutView" style="margin-top: 12px;">
           <div class="grid-2">
@@ -679,7 +679,7 @@
               <strong id="profileEmailDisplay">-</strong>
             </div>
             <div class="fee-line">
-              <span>NCG Account Balance:</span>
+              <span>Available NCG Balance:</span>
               <strong id="profileBalanceDisplay" style="color:#fbbf24;">UGX 0</strong>
             </div>
             <div class="btn-row">
@@ -702,9 +702,10 @@
         </div>
       </div>
 
+      <!-- DEPOSIT SECTION -->
       <div class="card">
-        <h2>Deposit to NCG Account (Transparent Cash Transfers)</h2>
-        <p class="sub">Send your deposit to the official NCG payment channels below, then record your deposit reference so your NCG balance updates transparently for marketplace purchases.</p>
+        <h2>1. Deposit to NCG Account (Fund Your Wallet)</h2>
+        <p class="sub">Send funds to the official NCG payment channels below, then record your deposit reference to credit your NCG Account Balance for on-site transactions.</p>
 
         <div class="pay-box">
           <div><strong>Official NCG MTN MoMo:</strong> +256790681307</div>
@@ -737,14 +738,46 @@
           </div>
           <div class="btn-row">
             <button class="btn btn-primary" type="submit">Credit NCG Account</button>
-            <a class="btn btn-whatsapp" href="https://wa.me/256740487440?text=Hello%20NCG%20Support%2C%20I%20just%20made%20a%20deposit%20to%20my%20NCG%20account." target="_blank" rel="noopener noreferrer">Verify via WhatsApp (0740487440)</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/256740487440?text=Hello%20NCG%20Support%2C%20I%20just%20made%20a%20deposit%20to%20my%20NCG%20account." target="_blank" rel="noopener noreferrer">Verify Deposit on WhatsApp (0740487440)</a>
           </div>
         </form>
+      </div>
 
-        <div class="summary-box">
-          <strong>Deposit &amp; Transfer History</strong>
-          <pre id="depositLogBox">No deposits recorded yet.</pre>
-        </div>
+      <!-- WITHDRAW SECTION -->
+      <div class="card">
+        <h2>2. Withdraw from NCG Account (Cash Out Earnings / Balance)</h2>
+        <p class="sub">Withdraw your available NCG balance (from sales or wallet funds) to your Mobile Money or Bank/Card account. Available Balance: <strong id="withdrawAvailableLabel" style="color:#fbbf24;">UGX 0</strong></p>
+
+        <form onsubmit="requestWithdrawal(event)" style="margin-top: 12px;">
+          <div class="grid-3">
+            <div>
+              <label for="withdrawAmount">Withdraw Amount (UGX) *</label>
+              <input id="withdrawAmount" type="number" min="1000" step="any" required placeholder="e.g. 90000" />
+            </div>
+            <div>
+              <label for="withdrawMethod">Destination Channel *</label>
+              <select id="withdrawMethod">
+                <option value="MTN Mobile Money">MTN Mobile Money</option>
+                <option value="Airtel Money">Airtel Money</option>
+                <option value="Bank / Global Pay Card">Bank / Global Pay Card</option>
+              </select>
+            </div>
+            <div>
+              <label for="withdrawDestination">Recipient Number / Account Name *</label>
+              <input id="withdrawDestination" type="text" required placeholder="e.g. +2567XXXXXXXX — Full Name" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-success" type="submit">Withdraw Funds</button>
+            <a class="btn btn-whatsapp" id="withdrawWhatsappBtn" href="https://wa.me/256740487440?text=Hello%20NCG%20Support%2C%20I%20have%20submitted%20a%20withdrawal%20request." target="_blank" rel="noopener noreferrer">Confirm Payout via WhatsApp (0740487440)</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- WALLET HISTORY -->
+      <div class="card">
+        <h2>Wallet Ledger (Deposits &amp; Withdrawals History)</h2>
+        <pre id="depositLogBox">No deposits or withdrawals recorded yet.</pre>
       </div>
     </section>
 
@@ -772,7 +805,7 @@
           <strong id="modalFee">UGX 0</strong>
         </div>
         <div class="fee-line">
-          <span>Seller Net Transfer (90%):</span>
+          <span>Seller Net Credit (90%):</span>
           <strong id="modalSellerCut">UGX 0</strong>
         </div>
         <div class="fee-line">
@@ -783,7 +816,7 @@
       </div>
 
       <div class="btn-row" style="margin-top: 12px;">
-        <button class="btn btn-primary" id="modalPayWalletBtn">Pay with NCG Account Balance</button>
+        <button class="btn btn-primary" id="modalPayWalletBtn">Pay On-Site with NCG Balance</button>
         <button class="btn btn-success" id="modalDirectPayBtn">Record Direct MoMo / Card Payment</button>
       </div>
 
@@ -811,12 +844,12 @@
     </div>
     <div class="quick-chips">
       <button class="chip" onclick="askSupportAi('How do I deposit money?')">How to deposit?</button>
+      <button class="chip" onclick="askSupportAi('How do I withdraw my earnings?')">How to withdraw?</button>
       <button class="chip" onclick="askSupportAi('How does the 10% fee work?')">10% fee explained</button>
       <button class="chip" onclick="askSupportAi('How do I sell a song or art?')">How to sell?</button>
-      <button class="chip" onclick="askSupportAi('How do I create an account?')">Create account</button>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="ai-msg"><strong>NCG AI:</strong> Hi! I can guide you on creating an account, depositing to your NCG wallet, buying/selling songs or art (10% fee), SplitSheet, or reaching WhatsApp Support on <strong>0740487440</strong>.</div>
+      <div class="ai-msg"><strong>NCG AI:</strong> Hi! I can guide you on creating an account, depositing or withdrawing from your NCG wallet, buying/selling songs or art (10% fee), SplitSheet, or reaching WhatsApp Support on <strong>0740487440</strong>.</div>
     </div>
     <form onsubmit="handleAiSubmit(event)" style="display:flex; gap:6px;">
       <input id="aiInput" type="text" placeholder="Ask a question..." style="padding:8px;" />
@@ -831,7 +864,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "ncg_platform_v3";
+    const STORAGE_KEY = "ncg_platform_v4";
     const PLATFORM_FEE_RATE = 0.10;
 
     const defaultListings = [
@@ -897,7 +930,7 @@
             users: Array.isArray(parsed.users) ? parsed.users : [],
             currentUserEmail: parsed.currentUserEmail || null,
             guestBalance: Number(parsed.guestBalance) || 0,
-            deposits: Array.isArray(parsed.deposits) ? parsed.deposits : []
+            walletLogs: Array.isArray(parsed.walletLogs) ? parsed.walletLogs : []
           };
         }
       } catch (e) {}
@@ -914,7 +947,7 @@
         users: [],
         currentUserEmail: null,
         guestBalance: 0,
-        deposits: []
+        walletLogs: []
       };
     }
 
@@ -963,7 +996,7 @@
       document.getElementById("accountPanel").classList.toggle("active", tab === "account");
     }
 
-    /* ACCOUNT & WALLET */
+    /* ACCOUNT, DEPOSIT & WITHDRAW */
     function registerUser(e) {
       e.preventDefault();
       const name = document.getElementById("regName").value.trim();
@@ -1040,18 +1073,55 @@
       const owner = user ? `${user.name} (${user.email})` : "Guest Account";
       setActiveBalance(getActiveBalance() + amount);
 
-      state.deposits.unshift({
+      state.walletLogs.unshift({
+        type: "DEPOSIT",
         date: new Date().toLocaleString(),
         owner,
         amount,
-        method,
-        ref
+        detail: `${method} | Ref: ${ref}`
       });
       saveState();
       e.target.reset();
       renderAccount();
       renderStatsAndOrders();
       alert(`UGX ${formatNum(amount)} credited to your NCG Account Balance.`);
+    }
+
+    function requestWithdrawal(e) {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById("withdrawAmount").value) || 0;
+      const method = document.getElementById("withdrawMethod").value;
+      const destination = document.getElementById("withdrawDestination").value.trim();
+      const bal = getActiveBalance();
+
+      if (amount <= 0) return;
+      if (amount > bal) {
+        alert(`Insufficient NCG Balance (UGX ${formatNum(bal)}). Enter an amount up to your available balance.`);
+        return;
+      }
+
+      const user = getCurrentUser();
+      const owner = user ? `${user.name} (${user.email})` : "Guest Account";
+      setActiveBalance(bal - amount);
+
+      state.walletLogs.unshift({
+        type: "WITHDRAW",
+        date: new Date().toLocaleString(),
+        owner,
+        amount,
+        detail: `To: ${method} (${destination}) | Status: Submitted for Payout`
+      });
+      saveState();
+      e.target.reset();
+      renderAccount();
+      renderStatsAndOrders();
+
+      const waMsg = encodeURIComponent(
+        `Hello NCG Support, I submitted a withdrawal request.\nAccount: ${owner}\nAmount: UGX ${formatNum(amount)}\nMethod: ${method}\nDestination: ${destination}`
+      );
+      document.getElementById("withdrawWhatsappBtn").href = `https://wa.me/256740487440?text=${waMsg}`;
+
+      alert(`Withdrawal of UGX ${formatNum(amount)} recorded! Tap 'Confirm Payout via WhatsApp (0740487440)' to speed up payout verification.`);
     }
 
     function renderAccount() {
@@ -1061,6 +1131,7 @@
       document.getElementById("userHeaderBadge").textContent = user ? `Account: ${user.name}` : "Guest Mode";
       document.getElementById("walletHeaderBadge").textContent = `NCG Balance: UGX ${formatNum(bal)}`;
       document.getElementById("marketWalletStat").textContent = `UGX ${formatNum(bal)}`;
+      document.getElementById("withdrawAvailableLabel").textContent = `UGX ${formatNum(bal)}`;
 
       if (user) {
         document.getElementById("loggedOutView").style.display = "none";
@@ -1074,12 +1145,15 @@
       }
 
       const depBox = document.getElementById("depositLogBox");
-      if (!state.deposits.length) {
-        depBox.textContent = "No deposits recorded yet.";
+      if (!state.walletLogs.length) {
+        depBox.textContent = "No deposits or withdrawals recorded yet.";
       } else {
-        depBox.textContent = state.deposits
-          .slice(0, 15)
-          .map(d => `[${d.date}] +UGX ${formatNum(d.amount)} via ${d.method} | Ref: ${d.ref} | Account: ${d.owner}`)
+        depBox.textContent = state.walletLogs
+          .slice(0, 20)
+          .map(w => {
+            const sign = w.type === "WITHDRAW" ? "-" : "+";
+            return `[${w.date}] ${w.type}: ${sign}UGX ${formatNum(w.amount)} | ${w.detail} | Account: ${w.owner}`;
+          })
           .join("\n");
       }
     }
@@ -1211,10 +1285,12 @@
 
     function addListing(e) {
       e.preventDefault();
+      const user = getCurrentUser();
       const item = {
         id: "item-" + Date.now(),
         title: document.getElementById("itemTitle").value.trim(),
         creator: document.getElementById("itemCreator").value.trim(),
+        sellerEmail: user ? user.email : "",
         category: document.getElementById("itemCategory").value,
         license: document.getElementById("itemLicense").value,
         price: parseFloat(document.getElementById("itemPrice").value) || 0,
@@ -1291,7 +1367,7 @@
               ${item.previewUrl ? `<div style="margin-top:8px;"><a href="${escapeAttr(item.previewUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-size:0.85rem;">Open Preview / Link ↗</a></div>` : ""}
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" onclick="openCheckout('${item.id}')">Buy / Transfer</button>
+              <button class="btn btn-primary" onclick="openCheckout('${item.id}')">Buy On-Site</button>
               <button class="btn" onclick="sendItemToSplit('${item.id}')">Send 90% Net to SplitSheet</button>
             </div>
           </div>
@@ -1337,18 +1413,34 @@
 
     function completePurchase(item, method) {
       const { gross, fee, sellerNet } = calcFeeBreakdown(item.price);
+      const user = getCurrentUser();
+
       if (method === "NCG Account Balance") {
         const bal = getActiveBalance();
         if (bal < gross) {
-          alert(`Insufficient NCG Account Balance (UGX ${formatNum(bal)}). Please deposit first in the Account & Deposit tab.`);
+          alert(`Insufficient NCG Account Balance (UGX ${formatNum(bal)}). Please deposit first in Account & Wallet.`);
           closeCheckoutModal();
           switchTab("account");
           return;
         }
         setActiveBalance(bal - gross);
+
+        // Credit seller account if registered on this device
+        if (item.sellerEmail) {
+          const sellerUser = state.users.find(u => u.email.toLowerCase() === item.sellerEmail.toLowerCase());
+          if (sellerUser) {
+            sellerUser.balance = (Number(sellerUser.balance) || 0) + sellerNet;
+            state.walletLogs.unshift({
+              type: "SALE_CREDIT",
+              date: new Date().toLocaleString(),
+              owner: `${sellerUser.name} (${sellerUser.email})`,
+              amount: sellerNet,
+              detail: `90% Net from "${item.title}" (after 10% NCG fee)`
+            });
+          }
+        }
       }
 
-      const user = getCurrentUser();
       state.orders.unshift({
         id: "ord-" + Date.now(),
         date: new Date().toLocaleString(),
@@ -1364,7 +1456,7 @@
       renderAccount();
       renderStatsAndOrders();
       closeCheckoutModal();
-      alert(`Purchase recorded! Total: UGX ${formatNum(gross)} | 10% NCG Fee: UGX ${formatNum(fee)} | 90% Seller Net: UGX ${formatNum(sellerNet)}`);
+      alert(`On-site transaction completed! Total: UGX ${formatNum(gross)} | 10% NCG Fee: UGX ${formatNum(fee)} | 90% Seller Net: UGX ${formatNum(sellerNet)}`);
     }
 
     function closeCheckoutModal() {
@@ -1400,18 +1492,20 @@
       const box = document.getElementById("aiMessages");
       box.innerHTML += `<div class="ai-msg ai-user"><strong>You:</strong> ${escapeHtml(question)}</div>`;
       const q = question.toLowerCase();
-      let reply = "You can switch between Creative Market, SplitSheet, and Account & Deposit at the top. For live human assistance, message WhatsApp Support on 0740487440.";
+      let reply = "You can switch between Creative Market, SplitSheet, and Account & Wallet at the top. For live human assistance, message WhatsApp Support on 0740487440.";
 
-      if (q.includes("deposit") || q.includes("wallet") || q.includes("money") || q.includes("pay")) {
-        reply = "Open the 'Account & Deposit' tab, send funds to MTN MoMo (+256790681307) or Global Pay Card (5316922654892416), enter your transaction reference to credit your NCG Account Balance, and confirm via WhatsApp Support (0740487440).";
+      if (q.includes("withdraw") || q.includes("cash out") || q.includes("payout")) {
+        reply = "Open 'Account & Wallet' and scroll to '2. Withdraw from NCG Account'. Enter your withdrawal amount, pick MTN Mobile Money, Airtel Money, or Bank/Card, enter your recipient number/name, and tap 'Withdraw Funds'—then confirm via WhatsApp (0740487440).";
+      } else if (q.includes("deposit") || q.includes("wallet") || q.includes("money") || q.includes("pay")) {
+        reply = "Open 'Account & Wallet', send funds to MTN MoMo (+256790681307) or Global Pay Card (5316922654892416), enter your transaction reference to credit your NCG Balance, and confirm via WhatsApp Support (0740487440).";
       } else if (q.includes("10%") || q.includes("fee") || q.includes("commission") || q.includes("transparent")) {
-        reply = "Every marketplace transaction automatically splits 10% to Next Creative Generation and 90% to the seller, and logs the full breakdown in the Transparent Cash Transfer Ledger.";
+        reply = "Every on-site purchase automatically splits 10% to Next Creative Generation and 90% to the seller, and records every step in the Transparent Cash Transfer Ledger.";
       } else if (q.includes("sell") || q.includes("list") || q.includes("song") || q.includes("art")) {
         reply = "Go to 'Creative Market', scroll to 'Sell a Song, Art Piece, or Content', enter your item title, price, and payout MoMo/account, then tap 'Publish Listing'.";
       } else if (q.includes("account") || q.includes("login") || q.includes("sign") || q.includes("password")) {
-        reply = "Tap the 'Account & Deposit' tab at the top to create an account with your name, email/phone, and password—or log in and update your password anytime.";
+        reply = "Tap 'Account & Wallet' at the top to create an account with your name, email/phone, and password—or log in and update your password anytime.";
       } else if (q.includes("split") || q.includes("royalt")) {
-        reply = "Open the 'SplitSheet' tab, enter your track/project title and total amount, add contributors with percentages totaling 100%, and copy your payout breakdown.";
+        reply = "Open 'SplitSheet', enter your track/project title and total amount, add contributors with percentages totaling 100%, and copy your payout breakdown.";
       } else if (q.includes("whatsapp") || q.includes("support") || q.includes("contact") || q.includes("help")) {
         reply = "Tap the green 'WhatsApp: 0740487440' button at the bottom right to message NCG Support directly.";
       }
