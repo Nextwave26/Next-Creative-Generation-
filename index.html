@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Creative Generation — SplitSheet Pro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 16px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .brand-banner {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #34d399;
+      margin-bottom: 6px;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: 26px;
+      color: #38bdf8;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #334155;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .badge.pro {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 0 0 20px 0;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    h3 {
+      margin: 20px 0 10px 0;
+      font-size: 16px;
+      color: #e2e8f0;
+      border-top: 1px solid #334155;
+      padding-top: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 15px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #addBtn {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    #copyBtn {
+      background: #10b981;
+      color: #0f172a;
+      margin-top: 14px;
+    }
+    #clearBtn {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #94a3b8;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid #38bdf8;
+    }
+    .remove-btn {
+      width: auto;
+      background: #ef4444;
+      color: white;
+      padding: 6px 10px;
+      font-size: 12px;
+      margin-left: 10px;
+    }
+    /* Paywall Box */
+    .paywall {
+      display: none;
+      background: #0f172a;
+      border: 2px solid #f59e0b;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+    .paywall h4 {
+      margin: 0 0 8px 0;
+      color: #f59e0b;
+      font-size: 17px;
+    }
+    .paywall p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin: 0 0 12px 0;
+    }
+    .payment-box {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+    .wa-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #34d399;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #unlockBtn {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .footer-brand {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid #334155;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="brand-banner">Next Creative Generation</div>
+    <div class="header-row">
+      <h1>SplitSheet</h1>
+      <span id="planBadge" class="badge">FREE PLAN (2 Max)</span>
+    </div>
+    <p class="subtitle">Official creator royalty & gig split calculator by Next Creative Generation.</p>
+
+    <label>Track / Project Title</label>
+    <input type="text" id="trackTitle" placeholder="e.g. Midnight Anthem" />
+
+    <label>Total Revenue Earned (UGX or $)</label>
+    <input type="number" id="totalRevenue" placeholder="e.g. 1000000" />
+
+    <h3>Add Collaborator</h3>
+    <input type="text" id="collabName" placeholder="Name (e.g. Kato Lubwama)" />
+    <input type="text" id="collabRole" placeholder="Role (e.g. Producer)" />
+    <input type="number" id="collabPercent" placeholder="Share % (e.g. 50)" />
+    <button id="addBtn">+ Add Collaborator</button>
+
+    <!-- Pro Upgrade Paywall -->
+    <div id="paywallBox" class="paywall">
+      <h4>Upgrade to SplitSheet Pro</h4>
+      <p>
+        Free users can add up to <strong>2 collaborators</strong>. Unlock <strong>unlimited collaborators</strong> & instant official agreements on <strong>Next Creative Generation</strong>:
+      </p>
+      <div class="payment-box">
+        <strong>Mobile Money / Phone:</strong> +256790681307<br />
+        <strong>Global Pay Card:</strong> 5316922654892416
+      </div>
+      <p>
+        Send your payment receipt on WhatsApp to receive your unlock code, then enter it below:
+      </p>
+      <a
+        class="wa-link"
+        href="https://wa.me/256790681307?text=Hello%20Next%20Creative%20Generation%2C%20I%20have%20paid%20for%20SplitSheet%20Pro%20and%20would%20like%20my%20unlock%20code."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Message +256790681307 on WhatsApp for Code →
+      </a>
+      <input type="text" id="licenseInput" placeholder="Enter Unlock Code" />
+      <button id="unlockBtn">Unlock Pro Now</button>
+    </div>
+
+    <h3>Split Breakdown</h3>
+    <div class="status-bar">
+      <span>Allocated: <strong><span id="totalPercent">0</span>%</strong></span>
+      <span>Remaining: <strong><span id="remainingPercent">100</span>%</strong></span>
+    </div>
+
+    <ul id="collabList"></ul>
+
+    <button id="copyBtn">Copy Split Agreement</button>
+    <button id="clearBtn">Reset Project</button>
+
+    <div class="footer-brand">
+      © Next Creative Generation • SplitSheet Pro
+    </div>
+  </div>
+
+  <script>
+    let collaborators = JSON.parse(localStorage.getItem("ncg_ss_collabs")) || [];
+    let isPro = localStorage.getItem("ncg_ss_isPro") === "true";
+
+    const trackTitleInput = document.getElementById("trackTitle");
+    const totalRevenueInput = document.getElementById("totalRevenue");
+    const nameInput = document.getElementById("collabName");
+    const roleInput = document.getElementById("collabRole");
+    const percentInput = document.getElementById("collabPercent");
+    const addBtn = document.getElementById("addBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const paywallBox = document.getElementById("paywallBox");
+    const licenseInput = document.getElementById("licenseInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const planBadge = document.getElementById("planBadge");
+    const totalPercentSpan = document.getElementById("totalPercent");
+    const remainingPercentSpan = document.getElementById("remainingPercent");
+    const collabList = document.getElementById("collabList");
+
+    trackTitleInput.value = localStorage.getItem("ncg_ss_title") || "";
+    totalRevenueInput.value = localStorage.getItem("ncg_ss_revenue") || "";
+
+    function updatePlanUI() {
+      if (isPro) {
+        planBadge.textContent = "PRO UNLOCKED";
+        planBadge.classList.add("pro");
+        paywallBox.style.display = "none";
+      } else {
+        planBadge.textContent = "FREE PLAN (2 Max)";
+        planBadge.classList.remove("pro");
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem("ncg_ss_collabs", JSON.stringify(collaborators));
+      localStorage.setItem("ncg_ss_title", trackTitleInput.value);
+      localStorage.setItem("ncg_ss_revenue", totalRevenueInput.value);
+    }
+
+    const VALID_CODES = ["PROSHEET2027"];
+
+    // Auto-unlock if user returns from a payment link with ?unlock=PrOSheet2027
+    const urlParams = new URLSearchParams(window.location.search);
+    const unlockParam = urlParams.get("unlock");
+    if (unlockParam && VALID_CODES.includes(unlockParam.trim().toUpperCase())) {
+      isPro = true;
+      localStorage.setItem("ncg_ss_isPro", "true");
+    }
+
+    unlockBtn.addEventListener("click", function () {
+      const code = licenseInput.value.trim().toUpperCase();
+      if (VALID_CODES.includes(code)) {
+        isPro = true;
+        localStorage.setItem("ncg_ss_isPro", "true");
+        updatePlanUI();
+        alert("Welcome to SplitSheet Pro on Next Creative Generation! Unlimited collaborators unlocked.");
+      } else {
+        alert("Invalid unlock code. Please check your code and try again.");
+      }
+    });
+
+    addBtn.addEventListener("click", function () {
+      if (!isPro && collaborators.length >= 2) {
+        paywallBox.style.display = "block";
+        paywallBox.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      const role = roleInput.value.trim() || "Contributor";
+      const percent = parseFloat(percentInput.value);
+
+      if (!name || isNaN(percent) || percent <= 0) {
+        alert("Please enter a valid name and a percentage greater than 0.");
+        return;
+      }
+
+      const currentTotal = collaborators.reduce((sum, item) => sum + item.percent, 0);
+      if (currentTotal + percent > 100) {
+        alert("Total shares cannot exceed 100%! Remaining share: " + (100 - currentTotal) + "%");
+        return;
+      }
+
+      collaborators.push({ name, role, percent });
+      nameInput.value = "";
+      roleInput.value = "";
+      percentInput.value = "";
+
+      saveData();
+      renderList();
+    });
+
+    trackTitleInput.addEventListener("input", saveData);
+    totalRevenueInput.addEventListener("input", function () {
+      saveData();
+      renderList();
+    });
+
+    function renderList() {
+      const revenue = parseFloat(totalRevenueInput.value) || 0;
+      collabList.innerHTML = "";
+      let totalPercent = 0;
+
+      collaborators.forEach((person, index) => {
+        totalPercent += person.percent;
+        const payout = ((person.percent / 100) * revenue).toLocaleString();
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div>
+            <strong>${person.name}</strong> <span style="color:#94a3b8">(${person.role})</span><br>
+            <span style="color:#38bdf8; font-size:14px;">${person.percent}% → Earns: ${payout}</span>
+          </div>
+          <button class="remove-btn" onclick="removePerson(${index})">X</button>
+        `;
+        collabList.appendChild(li);
+      });
+
+      totalPercentSpan.textContent = totalPercent;
+      remainingPercentSpan.textContent = 100 - totalPercent;
+    }
+
+    function removePerson(index) {
+      collaborators.splice(index, 1);
+      saveData();
+      renderList();
+    }
+
+    copyBtn.addEventListener("click", function () {
+      if (collaborators.length === 0) {
+        alert("Add at least one collaborator first!");
+        return;
+      }
+
+      const title = trackTitleInput.value.trim() || "Untitled Track";
+      const revenue = parseFloat(totalRevenueInput.value) || 0;
+
+      let summary = `NEXT CREATIVE GENERATION — SPLITSHEET AGREEMENT: ${title.toUpperCase()}\n`;
+      summary += `Total Revenue: ${revenue.toLocaleString()}\n`;
+      summary += `----------------------------\n`;
+
+      collaborators.forEach((p) => {
+        const payout = ((p.percent / 100) * revenue).toLocaleString();
+        summary += `• ${p.name} (${p.role}): ${p.percent}% — ${payout}\n`;
+      });
+
+      summary += `----------------------------\n`;
+      summary += `Total Allocated: ${totalPercentSpan.textContent}%`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        copyBtn.textContent = "Copied! Paste into WhatsApp";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Split Agreement";
+        }, 2500);
+      });
+    });
+
+    clearBtn.addEventListener("click", function () {
+      if (confirm("Clear current track and collaborators?")) {
+        collaborators = [];
+        trackTitleInput.value = "";
+        totalRevenueInput.value = "";
+        saveData();
+        renderList();
+      }
+    });
+
+    updatePlanUI();
+    renderList();
+  </script>
+</body>
+</html>
