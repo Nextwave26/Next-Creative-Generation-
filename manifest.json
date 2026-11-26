@@ -1,0 +1,22 @@
+{
+  "name": "Next Creative Generation",
+  "short_name": "NCG",
+  "description": "SplitSheet royalty calculator and two-sided creative marketplace with a 10% platform fee.",
+  "start_url": "/Next-Creative-Generation-/",
+  "scope": "/Next-Creative-Generation-/",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
