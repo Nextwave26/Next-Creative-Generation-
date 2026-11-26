@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Next Creative Generation — SplitSheet & Creative Market</title>
+  <title>Next Creative Generation — SplitSheet, Market &amp; NCG Wallet</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f59e0b" />
   <style>
     :root {
       --bg: #0b0f17;
@@ -24,12 +26,13 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      padding: 16px;
+      line-height: 1.5;
+      padding: 16px 16px 88px;
+      text-align: left;
     }
 
     .app {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -46,23 +49,39 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     h1 {
       margin: 0;
       font-size: 1.35rem;
-      letter-spacing: 0.2px;
+      line-height: 1.25;
     }
+
+    h2, h3 {
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+
+    h2 { font-size: 1.08rem; }
+    h3 { font-size: 0.98rem; }
 
     .sub {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin: 4px 0 0;
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       background: rgba(245, 158, 11, 0.15);
       color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.35);
@@ -70,6 +89,7 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .badge-cat {
@@ -80,20 +100,21 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-bottom: 16px;
     }
 
     .tab-btn {
-      padding: 12px;
+      padding: 12px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
+      text-align: center;
     }
 
     .tab-btn.active {
@@ -113,11 +134,6 @@
       margin-bottom: 14px;
     }
 
-    .card h2, .card h3 {
-      margin: 0 0 10px;
-      font-size: 1.05rem;
-    }
-
     .grid-2, .grid-3 {
       display: grid;
       grid-template-columns: 1fr;
@@ -133,7 +149,8 @@
       display: block;
       font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      font-weight: 500;
     }
 
     input, select, textarea {
@@ -146,9 +163,13 @@
       font-size: 0.92rem;
     }
 
-    textarea { min-height: 70px; resize: vertical; }
+    textarea { min-height: 74px; resize: vertical; }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       padding: 10px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -157,6 +178,8 @@
       font-weight: 600;
       font-size: 0.88rem;
       cursor: pointer;
+      text-decoration: none;
+      text-align: center;
     }
 
     .btn-primary {
@@ -171,6 +194,12 @@
       border-color: var(--accent-2);
     }
 
+    .btn-whatsapp {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #22c55e;
+    }
+
     .btn-danger {
       background: rgba(239, 68, 68, 0.15);
       color: #fca5a5;
@@ -181,7 +210,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
+      align-items: center;
     }
 
     .split-item {
@@ -192,20 +222,14 @@
       margin-bottom: 8px;
     }
 
-    .summary-box {
+    .summary-box, .stat-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      margin-top: 10px;
     }
 
-    .stat-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
+    .summary-box { margin-top: 12px; }
 
     .stat-num {
       font-size: 1.15rem;
@@ -214,30 +238,31 @@
       margin-top: 4px;
     }
 
-    .status-ok { color: #34d399; font-weight: 600; }
-    .status-warn { color: #fbbf24; font-weight: 600; }
-    .status-err { color: #f87171; font-weight: 600; }
+    .status-ok { color: #34d399; font-weight: 600; font-size: 0.86rem; }
+    .status-warn { color: #fbbf24; font-weight: 600; font-size: 0.86rem; }
+    .status-err { color: #f87171; font-weight: 600; font-size: 0.86rem; }
 
     .pay-box {
       background: #0f1726;
       border: 1px dashed #3b4d6b;
       border-radius: 10px;
       padding: 12px;
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 0.86rem;
+      line-height: 1.55;
     }
 
     .fee-line {
       display: flex;
       justify-content: space-between;
-      font-size: 0.83rem;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
-    .fee-line strong {
-      color: var(--text);
-    }
+    .fee-line strong { color: var(--text); }
 
     .song-grid {
       display: grid;
@@ -260,6 +285,20 @@
       gap: 10px;
     }
 
+    .song-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .song-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: flex-end;
+    }
+
     .song-meta {
       color: var(--muted);
       font-size: 0.82rem;
@@ -269,6 +308,7 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: #fbbf24;
+      margin-top: 8px;
     }
 
     .lyric-quote {
@@ -279,12 +319,13 @@
       font-style: italic;
       font-size: 0.85rem;
       color: #dce4f2;
+      margin-top: 8px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -307,11 +348,84 @@
 
     pre {
       white-space: pre-wrap;
+      word-break: break-word;
       background: #0b0f17;
       padding: 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       font-size: 0.82rem;
+      margin: 8px 0 0;
+    }
+
+    /* Floating Support AI + WhatsApp Bar */
+    .floating-support {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 40;
+    }
+
+    .ai-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 68px;
+      width: min(360px, calc(100vw - 32px));
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      display: none;
+      z-index: 45;
+    }
+
+    .ai-drawer.open { display: block; }
+
+    .ai-messages {
+      max-height: 220px;
+      overflow-y: auto;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+
+    .ai-msg { margin-bottom: 8px; }
+    .ai-msg strong { color: #fbbf24; }
+    .ai-user strong { color: #34d399; }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
   </style>
 </head>
@@ -321,95 +435,38 @@
       <div class="brand-row">
         <div>
           <h1>Next Creative Generation</h1>
-          <p class="sub">SplitSheet Calculator + Open Creative Marketplace (10% Platform Fee)</p>
+          <p class="sub">SplitSheet, Creative Marketplace (10% Platform Fee) &amp; NCG Account Wallet</p>
         </div>
-        <span class="badge" id="proStatusBadge">Standard Mode</span>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="installAppBtn" style="display:none;" onclick="installPwa()">Install App</button>
+          <span class="badge" id="userHeaderBadge">Guest Mode</span>
+          <span class="badge badge-cat" id="walletHeaderBadge">NCG Balance: UGX 0</span>
+        </div>
       </div>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" id="tabSplitBtn" onclick="switchTab('split')">SplitSheet</button>
-      <button class="tab-btn" id="tabMarketBtn" onclick="switchTab('market')">Creative Market</button>
+      <button class="tab-btn active" id="tabMarketBtn" onclick="switchTab('market')">Creative Market</button>
+      <button class="tab-btn" id="tabSplitBtn" onclick="switchTab('split')">SplitSheet</button>
+      <button class="tab-btn" id="tabAccountBtn" onclick="switchTab('account')">Account &amp; Deposit</button>
     </div>
 
-    <!-- SPLIT SHEET TAB -->
-    <section class="panel active" id="splitPanel">
-      <div class="card">
-        <h2>Project &amp; Payout Details</h2>
-        <div class="grid-2">
-          <div>
-            <label for="projectTitle">Track / Art / Project / Gig Title</label>
-            <input id="projectTitle" type="text" placeholder="e.g. Kampala Nights — Master Split" />
-          </div>
-          <div>
-            <label for="totalAmount">Total Amount (UGX or USD)</label>
-            <input id="totalAmount" type="number" min="0" step="any" placeholder="e.g. 500000" />
-          </div>
-        </div>
-
-        <h3 style="margin-top: 14px;">Contributors &amp; Shares (%)</h3>
-        <div id="contributorsList"></div>
-        <div id="splitValidation" class="status-warn">Total share: 0%</div>
-
-        <div class="btn-row">
-          <button class="btn" onclick="addContributor()">+ Add Contributor</button>
-          <button class="btn" onclick="addPlatformFeeContributor()">+ Add 10% Platform Row</button>
-          <button class="btn btn-primary" onclick="copySplitSummary()">Copy Summary</button>
-          <button class="btn" onclick="clearSplitData()">Reset</button>
-        </div>
-
-        <div class="summary-box">
-          <strong>Payout Breakdown</strong>
-          <pre id="splitBreakdown">Add contributors and an amount to calculate shares.</pre>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Pro Unlock &amp; Direct Payment</h2>
-        <p class="sub">Unlock Pro notes with code <strong>PrOSheet2027</strong> (case-insensitive), or pay directly below.</p>
-        <div class="grid-2" style="margin-top: 10px;">
-          <div>
-            <label for="unlockCodeInput">Pro Unlock Code</label>
-            <input id="unlockCodeInput" type="text" placeholder="Enter unlock code" />
-          </div>
-          <div style="display: flex; align-items: flex-end;">
-            <button class="btn btn-success" style="width: 100%;" onclick="unlockPro()">Unlock Pro</button>
-          </div>
-        </div>
-        <div id="unlockMessage" class="sub" style="margin-top: 6px;"></div>
-
-        <div id="proExtras" style="display: none; margin-top: 12px;">
-          <label for="proContractNote">Pro Agreement / Split Note</label>
-          <textarea id="proContractNote" placeholder="Add publishing split terms, ISRC/session dates, or payout notes..."></textarea>
-        </div>
-
-        <div class="pay-box">
-          <div><strong>MTN MoMo:</strong> +256790681307</div>
-          <div><strong>Global Pay Card:</strong> 5316922654892416</div>
-          <div style="margin-top: 8px;">
-            <label for="gatewayUrlInput">Flutterwave / Pesapal Payment Link (optional)</label>
-            <input id="gatewayUrlInput" type="url" placeholder="Paste your live Flutterwave or Pesapal payment link here" onchange="saveGatewayLink()" />
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CREATIVE MARKET TAB -->
-    <section class="panel" id="marketPanel">
+    <section class="panel active" id="marketPanel">
       <div class="card">
-        <h2>Marketplace Fee &amp; Activity Overview</h2>
+        <h2>Marketplace Overview &amp; Transparent 10% Split</h2>
         <div class="grid-3">
           <div class="stat-box">
-            <div class="song-meta">Platform Commission Rate</div>
+            <div class="song-meta">Platform Fee</div>
             <div class="stat-num">10%</div>
+          </div>
+          <div class="stat-box">
+            <div class="song-meta">Your NCG Wallet</div>
+            <div class="stat-num" id="marketWalletStat">UGX 0</div>
           </div>
           <div class="stat-box">
             <div class="song-meta">Logged Orders</div>
             <div class="stat-num" id="statOrderCount">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="song-meta">Est. 10% Platform Earnings (UGX)</div>
-            <div class="stat-num" id="statPlatformEarned">0</div>
           </div>
         </div>
       </div>
@@ -418,8 +475,8 @@
         <h2>Browse Songs, Art &amp; Content</h2>
         <div class="grid-3">
           <div>
-            <label for="searchSongs">Search Title, Creator, or Tag</label>
-            <input id="searchSongs" type="text" placeholder="e.g. Afro-Soul, Cover Art, Hook..." oninput="renderListings()" />
+            <label for="searchSongs">Search Title, Creator, or Description</label>
+            <input id="searchSongs" type="text" placeholder="e.g. Song, Cover Art, Afro-Soul..." oninput="renderListings()" />
           </div>
           <div>
             <label for="filterCategory">Content Type</label>
@@ -433,7 +490,7 @@
             </select>
           </div>
           <div>
-            <label for="filterLicense">License / Sale Type</label>
+            <label for="filterLicense">Sale / License Type</label>
             <select id="filterLicense" onchange="renderListings()">
               <option value="ALL">All Types</option>
               <option value="Non-Exclusive Lease">Non-Exclusive Lease</option>
@@ -446,21 +503,21 @@
       </div>
 
       <div class="card">
-        <h2>Available Listings</h2>
+        <h2>Available Products &amp; Songs</h2>
         <div class="song-grid" id="listingCatalog"></div>
       </div>
 
       <div class="card">
-        <h2>Sell a Song, Art Piece, or Creative Item</h2>
-        <p class="sub">Anyone can list items here. Each sale includes a <strong>10% platform fee</strong> for Next Creative Generation and <strong>90%</strong> for the seller.</p>
-        <form id="addListingForm" onsubmit="addListing(event)" style="margin-top: 10px;">
+        <h2>Sell a Song, Art Piece, or Content</h2>
+        <p class="sub">List your creative work below. Every sale transparently deducts a <strong>10% NCG platform fee</strong> and allocates <strong>90%</strong> to the seller.</p>
+        <form id="addListingForm" onsubmit="addListing(event)" style="margin-top: 12px;">
           <div class="grid-2">
             <div>
-              <label for="itemTitle">Item / Song / Art Title *</label>
-              <input id="itemTitle" type="text" required placeholder="e.g. Kampala Sunset Digital Art or Hook" />
+              <label for="itemTitle">Product / Song / Art Title *</label>
+              <input id="itemTitle" type="text" required placeholder="e.g. Kampala Sunset Digital Art" />
             </div>
             <div>
-              <label for="itemCreator">Creator / Seller Name or Alias *</label>
+              <label for="itemCreator">Creator / Seller Name *</label>
               <input id="itemCreator" type="text" required placeholder="e.g. Xerox Arts" />
             </div>
             <div>
@@ -484,17 +541,17 @@
             </div>
             <div>
               <label for="itemPrice">Sale Price (UGX) *</label>
-              <input id="itemPrice" type="number" min="1" step="any" required placeholder="e.g. 250000" oninput="previewSellerCut()" />
+              <input id="itemPrice" type="number" min="1" step="any" required placeholder="e.g. 200000" oninput="previewSellerCut()" />
             </div>
             <div>
-              <label for="itemPayoutAccount">Seller Payout MoMo / Account (for settlement)</label>
-              <input id="itemPayoutAccount" type="text" placeholder="e.g. +2567XXXXXXXX (MTN / Airtel)" />
+              <label for="itemPayoutAccount">Seller Payout MoMo / Account *</label>
+              <input id="itemPayoutAccount" type="text" required placeholder="e.g. +2567XXXXXXXX" />
             </div>
           </div>
 
-          <div class="fee-line" id="sellerCutPreview" style="margin-top: 8px;">
+          <div class="fee-line" id="sellerCutPreview" style="margin-top: 10px;">
             <span>10% Platform Fee: <strong>UGX 0</strong></span>
-            <span>Seller Gets (90%): <strong>UGX 0</strong></span>
+            <span>Seller Net (90%): <strong>UGX 0</strong></span>
           </div>
 
           <div style="margin-top: 10px;">
@@ -502,20 +559,201 @@
             <input id="itemPreviewUrl" type="url" placeholder="https://..." />
           </div>
           <div style="margin-top: 10px;">
-            <label for="itemDescription">Description, Lyric Snippet, or Artwork Notes</label>
-            <textarea id="itemDescription" placeholder="Describe the song, artwork dimensions/format, or rights included..."></textarea>
+            <label for="itemDescription">Description, Lyric Snippet, or Artwork Details</label>
+            <textarea id="itemDescription" placeholder="Describe your song, artwork format, or license terms..."></textarea>
           </div>
           <div class="btn-row">
-            <button class="btn btn-primary" type="submit">List Item for Sale</button>
+            <button class="btn btn-primary" type="submit">Publish Listing</button>
           </div>
         </form>
       </div>
 
       <div class="card">
-        <h2>Recent Order Log (Browser Records)</h2>
-        <pre id="orderLogBox">No orders logged yet.</pre>
+        <h2>Transparent Cash Transfer &amp; Order Ledger</h2>
+        <pre id="orderLogBox">No transfers or purchases logged yet.</pre>
       </div>
     </section>
+
+    <!-- SPLIT SHEET TAB -->
+    <section class="panel" id="splitPanel">
+      <div class="card">
+        <h2>SplitSheet Royalty Calculator</h2>
+        <div class="grid-2">
+          <div>
+            <label for="projectTitle">Track / Art / Project Title</label>
+            <input id="projectTitle" type="text" placeholder="e.g. Kampala Nights — Master Split" />
+          </div>
+          <div>
+            <label for="totalAmount">Total Amount (UGX or USD)</label>
+            <input id="totalAmount" type="number" min="0" step="any" placeholder="e.g. 500000" />
+          </div>
+        </div>
+
+        <h3 style="margin-top: 14px;">Contributors &amp; Shares (%)</h3>
+        <div id="contributorsList"></div>
+        <div id="splitValidation" class="status-warn">Total share: 0%</div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="addContributor()">+ Add Contributor</button>
+          <button class="btn" onclick="addPlatformFeeContributor()">+ Add 10% NCG Fee Row</button>
+          <button class="btn btn-primary" onclick="copySplitSummary()">Copy Summary</button>
+          <button class="btn" onclick="clearSplitData()">Reset</button>
+        </div>
+
+        <div class="summary-box">
+          <strong>Payout Breakdown</strong>
+          <pre id="splitBreakdown">Add contributors and an amount to calculate shares.</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Pro Unlock</h2>
+        <p class="sub">Enter code <strong>PrOSheet2027</strong> to unlock agreement notes.</p>
+        <div class="grid-2" style="margin-top: 10px;">
+          <div>
+            <label for="unlockCodeInput">Pro Unlock Code</label>
+            <input id="unlockCodeInput" type="text" placeholder="Enter unlock code" />
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button class="btn btn-success" style="width: 100%;" onclick="unlockPro()">Unlock Pro</button>
+          </div>
+        </div>
+        <div id="unlockMessage" class="sub" style="margin-top: 6px;"></div>
+
+        <div id="proExtras" style="display: none; margin-top: 12px;">
+          <label for="proContractNote">Pro Agreement / Split Note</label>
+          <textarea id="proContractNote" placeholder="Add publishing split terms, session dates, or payout notes..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT & NCG DEPOSIT TAB -->
+    <section class="panel" id="accountPanel">
+      <div class="card" id="authCard">
+        <h2>User Account (Sign Up / Login)</h2>
+        <p class="sub">Create an NCG account or log in to manage your seller profile, deposits, and purchases.</p>
+
+        <div id="loggedOutView" style="margin-top: 12px;">
+          <div class="grid-2">
+            <form onsubmit="registerUser(event)" class="summary-box" style="margin-top:0;">
+              <h3>Create New Account</h3>
+              <div style="margin-bottom:8px;">
+                <label for="regName">Full Name or Artist Alias *</label>
+                <input id="regName" type="text" required placeholder="e.g. Xerox Arts" />
+              </div>
+              <div style="margin-bottom:8px;">
+                <label for="regEmail">Email or Phone Number *</label>
+                <input id="regEmail" type="text" required placeholder="e.g. +2567XXXXXXXX or email" />
+              </div>
+              <div style="margin-bottom:8px;">
+                <label for="regPassword">Set Password *</label>
+                <input id="regPassword" type="password" required minlength="4" placeholder="Create password" />
+              </div>
+              <button class="btn btn-primary" type="submit" style="width:100%;">Create Account</button>
+            </form>
+
+            <form onsubmit="loginUser(event)" class="summary-box" style="margin-top:0;">
+              <h3>Log In to Account</h3>
+              <div style="margin-bottom:8px;">
+                <label for="loginEmail">Email or Phone Number *</label>
+                <input id="loginEmail" type="text" required placeholder="Enter registered email/phone" />
+              </div>
+              <div style="margin-bottom:8px;">
+                <label for="loginPassword">Password *</label>
+                <input id="loginPassword" type="password" required placeholder="Enter password" />
+              </div>
+              <button class="btn btn-success" type="submit" style="width:100%;">Log In</button>
+            </form>
+          </div>
+          <div id="authFeedback" class="sub" style="margin-top: 8px;"></div>
+        </div>
+
+        <div id="loggedInView" style="display:none; margin-top:12px;">
+          <div class="summary-box">
+            <div class="fee-line">
+              <span>Signed in as:</span>
+              <strong id="profileNameDisplay">-</strong>
+            </div>
+            <div class="fee-line">
+              <span>Contact / ID:</span>
+              <strong id="profileEmailDisplay">-</strong>
+            </div>
+            <div class="fee-line">
+              <span>NCG Account Balance:</span>
+              <strong id="profileBalanceDisplay" style="color:#fbbf24;">UGX 0</strong>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-danger" onclick="logoutUser()">Log Out</button>
+            </div>
+          </div>
+
+          <form onsubmit="changeUserPassword(event)" class="summary-box">
+            <h3>Change Password</h3>
+            <div class="grid-2">
+              <div>
+                <label for="newPasswordInput">New Password</label>
+                <input id="newPasswordInput" type="password" required minlength="4" placeholder="Enter new password" />
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <button class="btn" type="submit" style="width:100%;">Update Password</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Deposit to NCG Account (Transparent Cash Transfers)</h2>
+        <p class="sub">Send your deposit to the official NCG payment channels below, then record your deposit reference so your NCG balance updates transparently for marketplace purchases.</p>
+
+        <div class="pay-box">
+          <div><strong>Official NCG MTN MoMo:</strong> +256790681307</div>
+          <div><strong>Official NCG Global Pay Card:</strong> 5316922654892416</div>
+          <div><strong>Support &amp; Verification WhatsApp:</strong> 0740487440 (+256740487440)</div>
+          <div style="margin-top: 8px;">
+            <label for="gatewayUrlInput">Flutterwave / Pesapal Payment Link (optional)</label>
+            <input id="gatewayUrlInput" type="url" placeholder="Paste live gateway link here" onchange="saveGatewayLink()" />
+          </div>
+        </div>
+
+        <form onsubmit="recordDeposit(event)" style="margin-top: 12px;">
+          <div class="grid-3">
+            <div>
+              <label for="depositAmount">Deposit Amount (UGX) *</label>
+              <input id="depositAmount" type="number" min="500" step="any" required placeholder="e.g. 100000" />
+            </div>
+            <div>
+              <label for="depositMethod">Payment Channel *</label>
+              <select id="depositMethod">
+                <option value="MTN MoMo (+256790681307)">MTN MoMo (+256790681307)</option>
+                <option value="Global Pay Card (5316922654892416)">Global Pay Card (5316922654892416)</option>
+                <option value="Payment Gateway Link">Payment Gateway Link</option>
+              </select>
+            </div>
+            <div>
+              <label for="depositRef">Transaction ID / Sender Number *</label>
+              <input id="depositRef" type="text" required placeholder="e.g. TXN12345 / 077XXXXXXX" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit">Credit NCG Account</button>
+            <a class="btn btn-whatsapp" href="https://wa.me/256740487440?text=Hello%20NCG%20Support%2C%20I%20just%20made%20a%20deposit%20to%20my%20NCG%20account." target="_blank" rel="noopener noreferrer">Verify via WhatsApp (0740487440)</a>
+          </div>
+        </form>
+
+        <div class="summary-box">
+          <strong>Deposit &amp; Transfer History</strong>
+          <pre id="depositLogBox">No deposits recorded yet.</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Next Creative Generation</strong> — Transparent 10% Creator Marketplace &amp; SplitSheet</div>
+      <div>
+        <a class="btn btn-whatsapp" href="https://wa.me/256740487440?text=Hello%20Next%20Creative%20Generation%20Support%2C%20I%20need%20help%20with%20the%20platform." target="_blank" rel="noopener noreferrer">WhatsApp Support: 0740487440</a>
+      </div>
+    </footer>
   </div>
 
   <!-- CHECKOUT MODAL -->
@@ -526,43 +764,74 @@
 
       <div class="summary-box">
         <div class="fee-line">
-          <span>Buyer Total Price:</span>
+          <span>Total Product Price:</span>
           <strong id="modalPrice">UGX 0</strong>
         </div>
         <div class="fee-line">
-          <span>Platform Fee (10% — Next Creative Generation):</span>
+          <span>NCG Platform Commission (10%):</span>
           <strong id="modalFee">UGX 0</strong>
         </div>
         <div class="fee-line">
-          <span>Seller Net Payout (90%):</span>
+          <span>Seller Net Transfer (90%):</span>
           <strong id="modalSellerCut">UGX 0</strong>
+        </div>
+        <div class="fee-line">
+          <span>Your NCG Account Balance:</span>
+          <strong id="modalWalletBalance" style="color:#34d399;">UGX 0</strong>
         </div>
         <div class="song-meta" id="modalSellerPayoutInfo" style="margin-top: 6px;"></div>
       </div>
 
-      <div style="margin-top: 10px;">
-        <label for="buyerNameInput">Your Name / Contact (optional, for order log)</label>
-        <input id="buyerNameInput" type="text" placeholder="e.g. Buyer name or phone" />
+      <div class="btn-row" style="margin-top: 12px;">
+        <button class="btn btn-primary" id="modalPayWalletBtn">Pay with NCG Account Balance</button>
+        <button class="btn btn-success" id="modalDirectPayBtn">Record Direct MoMo / Card Payment</button>
       </div>
 
       <div class="pay-box">
         <div><strong>Direct MTN MoMo:</strong> +256790681307</div>
         <div><strong>Direct Global Pay Card:</strong> 5316922654892416</div>
+        <div><strong>Need help? WhatsApp Support:</strong> 0740487440</div>
         <div id="modalGatewayRow" style="margin-top: 8px; display: none;">
-          <a id="modalGatewayLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="display: inline-block; text-decoration: none;">Pay via Flutterwave / Pesapal</a>
+          <a id="modalGatewayLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success">Pay via Gateway Link</a>
         </div>
       </div>
 
-      <div class="btn-row" style="margin-top: 14px;">
-        <button class="btn btn-success" id="modalLogOrderBtn">Record Purchase &amp; 10% Fee</button>
+      <div class="btn-row" style="margin-top: 12px;">
         <button class="btn" id="modalToSplitBtn">Send Net (90%) to SplitSheet</button>
         <button class="btn" onclick="closeCheckoutModal()">Close</button>
       </div>
     </div>
   </div>
 
+  <!-- AUTOMATIC SUPPORT AI DRAWER -->
+  <div class="ai-drawer" id="aiDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong>NCG Support AI Assistant</strong>
+      <button class="btn" style="padding:4px 8px; font-size:0.78rem;" onclick="toggleAiDrawer()">Close</button>
+    </div>
+    <div class="quick-chips">
+      <button class="chip" onclick="askSupportAi('How do I deposit money?')">How to deposit?</button>
+      <button class="chip" onclick="askSupportAi('How does the 10% fee work?')">10% fee explained</button>
+      <button class="chip" onclick="askSupportAi('How do I sell a song or art?')">How to sell?</button>
+      <button class="chip" onclick="askSupportAi('How do I create an account?')">Create account</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg"><strong>NCG AI:</strong> Hi! I can guide you on creating an account, depositing to your NCG wallet, buying/selling songs or art (10% fee), SplitSheet, or reaching WhatsApp Support on <strong>0740487440</strong>.</div>
+    </div>
+    <form onsubmit="handleAiSubmit(event)" style="display:flex; gap:6px;">
+      <input id="aiInput" type="text" placeholder="Ask a question..." style="padding:8px;" />
+      <button class="btn btn-primary" type="submit" style="padding:8px 12px;">Ask</button>
+    </form>
+  </div>
+
+  <!-- FLOATING SUPPORT BUTTONS -->
+  <div class="floating-support">
+    <button class="btn btn-primary" onclick="toggleAiDrawer()">Support AI</button>
+    <a class="btn btn-whatsapp" href="https://wa.me/256740487440?text=Hello%20NCG%20Support%2C%20I%20need%20assistance." target="_blank" rel="noopener noreferrer">WhatsApp: 0740487440</a>
+  </div>
+
   <script>
-    const STORAGE_KEY = "ncg_platform_v2";
+    const STORAGE_KEY = "ncg_platform_v3";
     const PLATFORM_FEE_RATE = 0.10;
 
     const defaultListings = [
@@ -573,7 +842,7 @@
         category: "Song",
         license: "Non-Exclusive Lease",
         price: 200000,
-        payoutAccount: "Direct / Creator Contact",
+        payoutAccount: "+256790681307",
         previewUrl: "",
         description: "Morning light is calling on the water, every rhythm feels like home..."
       },
@@ -584,14 +853,30 @@
         category: "Visual / Cover Art",
         license: "Original Art Sale",
         price: 150000,
-        payoutAccount: "Direct / Creator Contact",
+        payoutAccount: "+256790681307",
         previewUrl: "",
-        description: "High-resolution single/EP cover artwork concept tailored for East African releases."
+        description: "High-resolution single/EP cover artwork tailored for East African releases."
       }
     ];
 
     let state = loadState();
-    let activeCheckoutItem = null;
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    async function installPwa() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "none";
+    }
 
     function loadState() {
       try {
@@ -608,7 +893,11 @@
             proContractNote: parsed.proContractNote || "",
             gatewayUrl: parsed.gatewayUrl || "",
             listings: Array.isArray(parsed.listings) && parsed.listings.length ? parsed.listings : defaultListings,
-            orders: Array.isArray(parsed.orders) ? parsed.orders : []
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            users: Array.isArray(parsed.users) ? parsed.users : [],
+            currentUserEmail: parsed.currentUserEmail || null,
+            guestBalance: Number(parsed.guestBalance) || 0,
+            deposits: Array.isArray(parsed.deposits) ? parsed.deposits : []
           };
         }
       } catch (e) {}
@@ -621,12 +910,36 @@
         proContractNote: "",
         gatewayUrl: "",
         listings: defaultListings,
-        orders: []
+        orders: [],
+        users: [],
+        currentUserEmail: null,
+        guestBalance: 0,
+        deposits: []
       };
     }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUserEmail) return null;
+      return state.users.find(u => u.email.toLowerCase() === state.currentUserEmail.toLowerCase()) || null;
+    }
+
+    function getActiveBalance() {
+      const user = getCurrentUser();
+      return user ? Number(user.balance || 0) : Number(state.guestBalance || 0);
+    }
+
+    function setActiveBalance(newAmount) {
+      const user = getCurrentUser();
+      if (user) {
+        user.balance = Math.max(0, Number(newAmount) || 0);
+      } else {
+        state.guestBalance = Math.max(0, Number(newAmount) || 0);
+      }
+      saveState();
     }
 
     function calcFeeBreakdown(price) {
@@ -641,32 +954,146 @@
     }
 
     function switchTab(tab) {
-      const isSplit = tab === "split";
-      document.getElementById("tabSplitBtn").classList.toggle("active", isSplit);
-      document.getElementById("tabMarketBtn").classList.toggle("active", !isSplit);
-      document.getElementById("splitPanel").classList.toggle("active", isSplit);
-      document.getElementById("marketPanel").classList.toggle("active", !isSplit);
+      document.getElementById("tabMarketBtn").classList.toggle("active", tab === "market");
+      document.getElementById("tabSplitBtn").classList.toggle("active", tab === "split");
+      document.getElementById("tabAccountBtn").classList.toggle("active", tab === "account");
+
+      document.getElementById("marketPanel").classList.toggle("active", tab === "market");
+      document.getElementById("splitPanel").classList.toggle("active", tab === "split");
+      document.getElementById("accountPanel").classList.toggle("active", tab === "account");
     }
 
+    /* ACCOUNT & WALLET */
+    function registerUser(e) {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const fb = document.getElementById("authFeedback");
+
+      if (state.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        fb.innerHTML = '<span class="status-err">An account with that email/phone already exists. Please log in.</span>';
+        return;
+      }
+
+      const newUser = {
+        name,
+        email,
+        password,
+        balance: state.guestBalance || 0
+      };
+      state.guestBalance = 0;
+      state.users.push(newUser);
+      state.currentUserEmail = newUser.email;
+      saveState();
+      renderAccount();
+      renderStatsAndOrders();
+      fb.innerHTML = '<span class="status-ok">Account created and logged in!</span>';
+    }
+
+    function loginUser(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const fb = document.getElementById("authFeedback");
+
+      const user = state.users.find(
+        u => u.email.toLowerCase() === email.toLowerCase() && u.password === password
+      );
+      if (!user) {
+        fb.innerHTML = '<span class="status-err">Invalid email/phone or password.</span>';
+        return;
+      }
+
+      state.currentUserEmail = user.email;
+      saveState();
+      renderAccount();
+      renderStatsAndOrders();
+      fb.innerHTML = "";
+    }
+
+    function logoutUser() {
+      state.currentUserEmail = null;
+      saveState();
+      renderAccount();
+      renderStatsAndOrders();
+    }
+
+    function changeUserPassword(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      user.password = document.getElementById("newPasswordInput").value;
+      saveState();
+      document.getElementById("newPasswordInput").value = "";
+      alert("Password updated.");
+    }
+
+    function recordDeposit(e) {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById("depositAmount").value) || 0;
+      const method = document.getElementById("depositMethod").value;
+      const ref = document.getElementById("depositRef").value.trim();
+      if (amount <= 0) return;
+
+      const user = getCurrentUser();
+      const owner = user ? `${user.name} (${user.email})` : "Guest Account";
+      setActiveBalance(getActiveBalance() + amount);
+
+      state.deposits.unshift({
+        date: new Date().toLocaleString(),
+        owner,
+        amount,
+        method,
+        ref
+      });
+      saveState();
+      e.target.reset();
+      renderAccount();
+      renderStatsAndOrders();
+      alert(`UGX ${formatNum(amount)} credited to your NCG Account Balance.`);
+    }
+
+    function renderAccount() {
+      const user = getCurrentUser();
+      const bal = getActiveBalance();
+
+      document.getElementById("userHeaderBadge").textContent = user ? `Account: ${user.name}` : "Guest Mode";
+      document.getElementById("walletHeaderBadge").textContent = `NCG Balance: UGX ${formatNum(bal)}`;
+      document.getElementById("marketWalletStat").textContent = `UGX ${formatNum(bal)}`;
+
+      if (user) {
+        document.getElementById("loggedOutView").style.display = "none";
+        document.getElementById("loggedInView").style.display = "block";
+        document.getElementById("profileNameDisplay").textContent = user.name;
+        document.getElementById("profileEmailDisplay").textContent = user.email;
+        document.getElementById("profileBalanceDisplay").textContent = `UGX ${formatNum(bal)}`;
+      } else {
+        document.getElementById("loggedOutView").style.display = "block";
+        document.getElementById("loggedInView").style.display = "none";
+      }
+
+      const depBox = document.getElementById("depositLogBox");
+      if (!state.deposits.length) {
+        depBox.textContent = "No deposits recorded yet.";
+      } else {
+        depBox.textContent = state.deposits
+          .slice(0, 15)
+          .map(d => `[${d.date}] +UGX ${formatNum(d.amount)} via ${d.method} | Ref: ${d.ref} | Account: ${d.owner}`)
+          .join("\n");
+      }
+    }
+
+    /* SPLIT SHEET */
     function renderSplit() {
       document.getElementById("projectTitle").value = state.projectTitle;
       document.getElementById("totalAmount").value = state.totalAmount;
       document.getElementById("gatewayUrlInput").value = state.gatewayUrl;
       document.getElementById("proContractNote").value = state.proContractNote;
-
-      const badge = document.getElementById("proStatusBadge");
-      const proExtras = document.getElementById("proExtras");
-      if (state.isPro) {
-        badge.textContent = "Pro Unlocked";
-        proExtras.style.display = "block";
-      } else {
-        badge.textContent = "Standard Mode";
-        proExtras.style.display = "none";
-      }
+      document.getElementById("proExtras").style.display = state.isPro ? "block" : "none";
 
       const list = document.getElementById("contributorsList");
       list.innerHTML = "";
-
       state.contributors.forEach((c, idx) => {
         const row = document.createElement("div");
         row.className = "split-item";
@@ -677,7 +1104,6 @@
         `;
         list.appendChild(row);
       });
-
       recalculateSplit();
     }
 
@@ -698,7 +1124,7 @@
     }
 
     function addPlatformFeeContributor() {
-      state.contributors.push({ name: "Next Creative Generation (Platform Fee)", share: 10 });
+      state.contributors.push({ name: "Next Creative Generation (10% Fee)", share: 10 });
       saveState();
       renderSplit();
     }
@@ -724,30 +1150,28 @@
         valEl.textContent = `Total share: ${sumShare}% (Balanced)`;
       } else if (sumShare > 100) {
         valEl.className = "status-err";
-        valEl.textContent = `Total share: ${sumShare}% (Over 100% by ${(sumShare - 100).toFixed(2)}%)`;
+        valEl.textContent = `Total share: ${sumShare}% (Over 100%)`;
       } else {
         valEl.className = "status-warn";
         valEl.textContent = `Total share: ${sumShare}% (${(100 - sumShare).toFixed(2)}% remaining)`;
       }
 
-      const lines = [];
-      lines.push(`Project: ${state.projectTitle || "Untitled"}`);
-      lines.push(`Total Pool: ${formatNum(total)}`);
-      lines.push("----------------------------------");
+      const lines = [
+        `Project: ${state.projectTitle || "Untitled"}`,
+        `Total Pool: ${formatNum(total)}`,
+        "----------------------------------"
+      ];
       state.contributors.forEach((c, i) => {
         const pct = parseFloat(c.share) || 0;
         const payout = (total * pct) / 100;
-        const label = c.name.trim() || `Contributor ${i + 1}`;
-        lines.push(`${label} (${pct}%): ${formatNum(payout)}`);
+        lines.push(`${c.name.trim() || `Contributor ${i + 1}`} (${pct}%): ${formatNum(payout)}`);
       });
-
       document.getElementById("splitBreakdown").textContent = lines.join("\n");
     }
 
     function copySplitSummary() {
-      const text = document.getElementById("splitBreakdown").textContent;
-      navigator.clipboard?.writeText(text);
-      alert("Split breakdown copied.");
+      navigator.clipboard?.writeText(document.getElementById("splitBreakdown").textContent);
+      alert("Split summary copied.");
     }
 
     function clearSplitData() {
@@ -765,7 +1189,7 @@
         state.isPro = true;
         saveState();
         renderSplit();
-        msg.innerHTML = '<span class="status-ok">Pro features unlocked.</span>';
+        msg.innerHTML = '<span class="status-ok">Pro unlocked.</span>';
       } else {
         msg.innerHTML = '<span class="status-err">Invalid code. Try PrOSheet2027.</span>';
       }
@@ -776,12 +1200,12 @@
       saveState();
     }
 
+    /* MARKETPLACE */
     function previewSellerCut() {
-      const priceVal = document.getElementById("itemPrice").value;
-      const { fee, sellerNet } = calcFeeBreakdown(priceVal);
+      const { fee, sellerNet } = calcFeeBreakdown(document.getElementById("itemPrice").value);
       document.getElementById("sellerCutPreview").innerHTML = `
         <span>10% Platform Fee: <strong>UGX ${formatNum(fee)}</strong></span>
-        <span>Seller Gets (90%): <strong>UGX ${formatNum(sellerNet)}</strong></span>
+        <span>Seller Net (90%): <strong>UGX ${formatNum(sellerNet)}</strong></span>
       `;
     }
 
@@ -794,31 +1218,30 @@
         category: document.getElementById("itemCategory").value,
         license: document.getElementById("itemLicense").value,
         price: parseFloat(document.getElementById("itemPrice").value) || 0,
-        payoutAccount: document.getElementById("itemPayoutAccount").value.trim() || "Not specified",
+        payoutAccount: document.getElementById("itemPayoutAccount").value.trim(),
         previewUrl: document.getElementById("itemPreviewUrl").value.trim(),
         description: document.getElementById("itemDescription").value.trim()
       };
       state.listings.unshift(item);
       saveState();
-      document.getElementById("addListingForm").reset();
+      e.target.reset();
       previewSellerCut();
       renderListings();
     }
 
     function renderStatsAndOrders() {
-      const totalFee = state.orders.reduce((sum, o) => sum + (parseFloat(o.fee) || 0), 0);
       document.getElementById("statOrderCount").textContent = String(state.orders.length);
-      document.getElementById("statPlatformEarned").textContent = `UGX ${formatNum(totalFee)}`;
+      document.getElementById("marketWalletStat").textContent = `UGX ${formatNum(getActiveBalance())}`;
 
       const logBox = document.getElementById("orderLogBox");
       if (!state.orders.length) {
-        logBox.textContent = "No orders logged yet.";
+        logBox.textContent = "No transfers or purchases logged yet.";
         return;
       }
 
       logBox.textContent = state.orders
         .slice(0, 15)
-        .map(o => `[${o.date}] ${o.title} (${o.category}) — Sale: UGX ${formatNum(o.gross)} | 10% Fee: UGX ${formatNum(o.fee)} | Seller Net: UGX ${formatNum(o.sellerNet)} | Buyer: ${o.buyer || "Guest"}`)
+        .map(o => `[${o.date}] ${o.title} | Paid: UGX ${formatNum(o.gross)} (${o.method}) | 10% NCG Fee: UGX ${formatNum(o.fee)} | 90% Seller Net: UGX ${formatNum(o.sellerNet)} → ${o.sellerAccount} | Buyer: ${o.buyer}`)
         .join("\n");
     }
 
@@ -851,25 +1274,25 @@
         return `
           <div class="song-card">
             <div>
-              <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start; flex-wrap:wrap;">
+              <div class="song-card-head">
                 <h3 style="margin:0;">${escapeHtml(item.title)}</h3>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <div class="song-badges">
                   <span class="badge badge-cat">${escapeHtml(item.category)}</span>
                   <span class="badge">${escapeHtml(item.license)}</span>
                 </div>
               </div>
               <div class="song-meta" style="margin-top:4px;">By ${escapeHtml(item.creator)}</div>
-              <div class="price-tag" style="margin-top:8px;">UGX ${formatNum(gross)}</div>
+              <div class="price-tag">UGX ${formatNum(gross)}</div>
               <div class="fee-line">
-                <span>10% Platform Fee: <strong>UGX ${formatNum(fee)}</strong></span>
+                <span>10% NCG Fee: <strong>UGX ${formatNum(fee)}</strong></span>
                 <span>Seller Net (90%): <strong>UGX ${formatNum(sellerNet)}</strong></span>
               </div>
-              ${item.description ? `<div class="lyric-quote" style="margin-top:8px;">“${escapeHtml(item.description)}”</div>` : ""}
+              ${item.description ? `<div class="lyric-quote">“${escapeHtml(item.description)}”</div>` : ""}
               ${item.previewUrl ? `<div style="margin-top:8px;"><a href="${escapeAttr(item.previewUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-size:0.85rem;">Open Preview / Link ↗</a></div>` : ""}
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" onclick="openCheckout('${item.id}')">Buy / License</button>
-              <button class="btn" onclick="sendItemToSplit('${item.id}', 'net')">Send Net (90%) to SplitSheet</button>
+              <button class="btn btn-primary" onclick="openCheckout('${item.id}')">Buy / Transfer</button>
+              <button class="btn" onclick="sendItemToSplit('${item.id}')">Send 90% Net to SplitSheet</button>
             </div>
           </div>
         `;
@@ -881,17 +1304,17 @@
     function openCheckout(itemId) {
       const item = state.listings.find(s => s.id === itemId);
       if (!item) return;
-      activeCheckoutItem = item;
 
       const { gross, fee, sellerNet } = calcFeeBreakdown(item.price);
+      const bal = getActiveBalance();
 
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalMeta").textContent = `Seller: ${item.creator} · ${item.category} · ${item.license}`;
       document.getElementById("modalPrice").textContent = `UGX ${formatNum(gross)}`;
       document.getElementById("modalFee").textContent = `UGX ${formatNum(fee)}`;
       document.getElementById("modalSellerCut").textContent = `UGX ${formatNum(sellerNet)}`;
-      document.getElementById("modalSellerPayoutInfo").textContent = `Seller Settlement Account: ${item.payoutAccount || "Not specified"}`;
-      document.getElementById("buyerNameInput").value = "";
+      document.getElementById("modalWalletBalance").textContent = `UGX ${formatNum(bal)}`;
+      document.getElementById("modalSellerPayoutInfo").textContent = `Seller Payout Destination: ${item.payoutAccount || "Not specified"}`;
 
       const gwRow = document.getElementById("modalGatewayRow");
       const gwLink = document.getElementById("modalGatewayLink");
@@ -902,48 +1325,99 @@
         gwRow.style.display = "none";
       }
 
-      document.getElementById("modalLogOrderBtn").onclick = () => logPurchaseOrder(item);
+      document.getElementById("modalPayWalletBtn").onclick = () => completePurchase(item, "NCG Account Balance");
+      document.getElementById("modalDirectPayBtn").onclick = () => completePurchase(item, "Direct MoMo / Card");
       document.getElementById("modalToSplitBtn").onclick = () => {
         closeCheckoutModal();
-        sendItemToSplit(item.id, "net");
+        sendItemToSplit(item.id);
       };
 
       document.getElementById("checkoutModal").classList.add("open");
     }
 
-    function logPurchaseOrder(item) {
+    function completePurchase(item, method) {
       const { gross, fee, sellerNet } = calcFeeBreakdown(item.price);
-      const buyer = document.getElementById("buyerNameInput").value.trim();
+      if (method === "NCG Account Balance") {
+        const bal = getActiveBalance();
+        if (bal < gross) {
+          alert(`Insufficient NCG Account Balance (UGX ${formatNum(bal)}). Please deposit first in the Account & Deposit tab.`);
+          closeCheckoutModal();
+          switchTab("account");
+          return;
+        }
+        setActiveBalance(bal - gross);
+      }
+
+      const user = getCurrentUser();
       state.orders.unshift({
         id: "ord-" + Date.now(),
-        date: new Date().toLocaleDateString(),
+        date: new Date().toLocaleString(),
         title: item.title,
-        category: item.category,
         gross,
         fee,
         sellerNet,
-        buyer
+        method,
+        sellerAccount: item.payoutAccount || "Seller Contact",
+        buyer: user ? `${user.name} (${user.email})` : "Guest Buyer"
       });
       saveState();
+      renderAccount();
       renderStatsAndOrders();
-      alert(`Recorded! Platform 10% fee: UGX ${formatNum(fee)} | Seller net (90%): UGX ${formatNum(sellerNet)}`);
+      closeCheckoutModal();
+      alert(`Purchase recorded! Total: UGX ${formatNum(gross)} | 10% NCG Fee: UGX ${formatNum(fee)} | 90% Seller Net: UGX ${formatNum(sellerNet)}`);
     }
 
     function closeCheckoutModal() {
       document.getElementById("checkoutModal").classList.remove("open");
-      activeCheckoutItem = null;
     }
 
-    function sendItemToSplit(itemId, mode = "net") {
+    function sendItemToSplit(itemId) {
       const item = state.listings.find(s => s.id === itemId);
       if (!item) return;
-      const { gross, sellerNet } = calcFeeBreakdown(item.price);
-      const amount = mode === "gross" ? gross : sellerNet;
-      state.projectTitle = `${item.title} (${mode === "gross" ? "Gross" : "90% Seller Net"})`;
-      state.totalAmount = amount;
+      const { sellerNet } = calcFeeBreakdown(item.price);
+      state.projectTitle = `${item.title} (90% Seller Net)`;
+      state.totalAmount = sellerNet;
       saveState();
       renderSplit();
       switchTab("split");
+    }
+
+    /* AUTOMATIC SUPPORT AI */
+    function toggleAiDrawer() {
+      document.getElementById("aiDrawer").classList.toggle("open");
+    }
+
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("aiInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      askSupportAi(q);
+    }
+
+    function askSupportAi(question) {
+      const box = document.getElementById("aiMessages");
+      box.innerHTML += `<div class="ai-msg ai-user"><strong>You:</strong> ${escapeHtml(question)}</div>`;
+      const q = question.toLowerCase();
+      let reply = "You can switch between Creative Market, SplitSheet, and Account & Deposit at the top. For live human assistance, message WhatsApp Support on 0740487440.";
+
+      if (q.includes("deposit") || q.includes("wallet") || q.includes("money") || q.includes("pay")) {
+        reply = "Open the 'Account & Deposit' tab, send funds to MTN MoMo (+256790681307) or Global Pay Card (5316922654892416), enter your transaction reference to credit your NCG Account Balance, and confirm via WhatsApp Support (0740487440).";
+      } else if (q.includes("10%") || q.includes("fee") || q.includes("commission") || q.includes("transparent")) {
+        reply = "Every marketplace transaction automatically splits 10% to Next Creative Generation and 90% to the seller, and logs the full breakdown in the Transparent Cash Transfer Ledger.";
+      } else if (q.includes("sell") || q.includes("list") || q.includes("song") || q.includes("art")) {
+        reply = "Go to 'Creative Market', scroll to 'Sell a Song, Art Piece, or Content', enter your item title, price, and payout MoMo/account, then tap 'Publish Listing'.";
+      } else if (q.includes("account") || q.includes("login") || q.includes("sign") || q.includes("password")) {
+        reply = "Tap the 'Account & Deposit' tab at the top to create an account with your name, email/phone, and password—or log in and update your password anytime.";
+      } else if (q.includes("split") || q.includes("royalt")) {
+        reply = "Open the 'SplitSheet' tab, enter your track/project title and total amount, add contributors with percentages totaling 100%, and copy your payout breakdown.";
+      } else if (q.includes("whatsapp") || q.includes("support") || q.includes("contact") || q.includes("help")) {
+        reply = "Tap the green 'WhatsApp: 0740487440' button at the bottom right to message NCG Support directly.";
+      }
+
+      box.innerHTML += `<div class="ai-msg"><strong>NCG AI:</strong> ${escapeHtml(reply)}</div>`;
+      box.scrollTop = box.scrollHeight;
     }
 
     function escapeHtml(str = "") {
@@ -965,7 +1439,14 @@
       saveState();
     });
 
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
     previewSellerCut();
+    renderAccount();
     renderSplit();
     renderListings();
   </script>
