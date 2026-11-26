@@ -1,10 +1,9 @@
-const CACHE_NAME = "ncg-pwa-v1";
+const CACHE_NAME = "ncg-pwa-v2";
 const ASSETS = [
   "/Next-Creative-Generation-/",
   "/Next-Creative-Generation-/index.html",
   "/Next-Creative-Generation-/manifest.json",
-  "/Next-Creative-Generation-/icon-192.png",
-  "/Next-Creative-Generation-/icon-512.png"
+  "/Next-Creative-Generation-/icon.svg"
 ];
 
 self.addEventListener("install", event => {
